@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "changelog-from-git"
+version = "0.1.0"
+description = "Generate Keep a Changelog drafts and GitHub release notes from Conventional Commits, and lint commit messages — zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Kim Taeyun" }]
+keywords = [
+    "changelog",
+    "conventional-commits",
+    "release-notes",
+    "git",
+    "semver",
+    "keep-a-changelog",
+    "lint",
+    "cli",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+changelog-from-git = "changelog_from_git.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/partrita/changelog-from-git"
+Repository = "https://github.com/partrita/changelog-from-git"
+Issues = "https://github.com/partrita/changelog-from-git/issues"
+Changelog = "https://github.com/partrita/changelog-from-git/releases"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/changelog_from_git"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

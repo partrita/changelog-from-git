@@ -1,0 +1,293 @@
+{
+  "tool": "changelog-from-git",
+  "version": "0.1.0",
+  "document": "changelog",
+  "repo": ".",
+  "range": {
+    "from": "v1.1.0",
+    "from_sha": "78d3eec988d8b0ddb0e0fc51242a8c6e2c1a9423",
+    "to": "HEAD",
+    "to_sha": "32632ac0d3d9e6235149f4deb0279d16dcdca00d"
+  },
+  "release": {
+    "version": "1.2.0",
+    "tag": "v1.2.0",
+    "title": "1.2.0",
+    "date": "2026-12-29"
+  },
+  "summary": {
+    "commits": 12,
+    "conventional": 11,
+    "non_conventional": 1,
+    "breaking": 2,
+    "contributors": 2,
+    "by_type": {
+      "chore": 1,
+      "docs": 1,
+      "feat": 4,
+      "fix": 2,
+      "perf": 1,
+      "refactor": 1,
+      "test": 1
+    }
+  },
+  "breaking": [
+    {
+      "hash": "678dac25648a03ce709b34599e4e864ab89724f8",
+      "short_hash": "678dac2",
+      "type": "feat",
+      "scope": "cli",
+      "breaking": true,
+      "breaking_note": "the --out flag was removed; use --output instead.",
+      "description": "rename --out to --output",
+      "subject": "feat(cli)!: rename --out to --output",
+      "author": {
+        "name": "Kim Taeyun",
+        "email": "partrita@users.noreply.github.com"
+      },
+      "date": "2026-11-24"
+    },
+    {
+      "hash": "c4f3fc0f47352824367eab5de571a16d05d73ee7",
+      "short_hash": "c4f3fc0",
+      "type": "feat",
+      "scope": "config",
+      "breaking": true,
+      "breaking_note": "config.yaml is no longer read; migrate settings to config.toml.",
+      "description": "load settings from TOML",
+      "subject": "feat(config): load settings from TOML",
+      "author": {
+        "name": "Kim Taeyun",
+        "email": "partrita@users.noreply.github.com"
+      },
+      "date": "2026-12-18"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Added",
+      "types": [
+        "feat"
+      ],
+      "commits": [
+        {
+          "hash": "d8f82320f62db7077235a0be99fc0c718d057f1e",
+          "short_hash": "d8f8232",
+          "type": "feat",
+          "scope": "api",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "add json output format",
+          "subject": "feat(api): add json output format",
+          "author": {
+            "name": "Kim Taeyun",
+            "email": "partrita@users.noreply.github.com"
+          },
+          "date": "2026-12-26"
+        },
+        {
+          "hash": "a089dcfc293070cc99d53b326fb3e95b3a011dca",
+          "short_hash": "a089dcf",
+          "type": "feat",
+          "scope": "parser",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "support configurable commit types",
+          "subject": "feat(parser): support configurable commit types",
+          "author": {
+            "name": "Kim Taeyun",
+            "email": "partrita@users.noreply.github.com"
+          },
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "heading": "Changed",
+      "types": [
+        "refactor",
+        "style"
+      ],
+      "commits": [
+        {
+          "hash": "26a8ec3345b0ddbae63aaaaffbf0c49609084377",
+          "short_hash": "26a8ec3",
+          "type": "refactor",
+          "scope": "core",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "extract commit model",
+          "subject": "refactor(core): extract commit model",
+          "author": {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com"
+          },
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "heading": "Performance",
+      "types": [
+        "perf"
+      ],
+      "commits": [
+        {
+          "hash": "6bab219193c6263cb43777f473104d3282007f5e",
+          "short_hash": "6bab219",
+          "type": "perf",
+          "scope": "xml",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "speed up release note rendering",
+          "subject": "perf(xml): speed up release note rendering",
+          "author": {
+            "name": "Kim Taeyun",
+            "email": "partrita@users.noreply.github.com"
+          },
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "heading": "Fixed",
+      "types": [
+        "fix"
+      ],
+      "commits": [
+        {
+          "hash": "1c4049b324c25e7cfef98bf52957b906ffd46706",
+          "short_hash": "1c4049b",
+          "type": "fix",
+          "scope": null,
+          "breaking": false,
+          "breaking_note": null,
+          "description": "prevent crash on shallow clones",
+          "subject": "fix: prevent crash on shallow clones",
+          "author": {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com"
+          },
+          "date": "2026-11-30"
+        },
+        {
+          "hash": "32632ac0d3d9e6235149f4deb0279d16dcdca00d",
+          "short_hash": "32632ac",
+          "type": "fix",
+          "scope": "cli",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "return exit code 2 on missing repo",
+          "subject": "fix(cli): return exit code 2 on missing repo",
+          "author": {
+            "name": "Kim Taeyun",
+            "email": "partrita@users.noreply.github.com"
+          },
+          "date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "heading": "Documentation",
+      "types": [
+        "docs"
+      ],
+      "commits": [
+        {
+          "hash": "31158387b8b006e9633b2c95eb9027af9626304d",
+          "short_hash": "3115838",
+          "type": "docs",
+          "scope": "readme",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "document lint exit codes",
+          "subject": "docs(readme): document lint exit codes",
+          "author": {
+            "name": "Kim Taeyun",
+            "email": "partrita@users.noreply.github.com"
+          },
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "heading": "Tests",
+      "types": [
+        "test"
+      ],
+      "commits": [
+        {
+          "hash": "3f6f3329f9dd0fbaaeb544febb22939f0dad3e76",
+          "short_hash": "3f6f332",
+          "type": "test",
+          "scope": null,
+          "breaking": false,
+          "breaking_note": null,
+          "description": "add changelog fixtures",
+          "subject": "test: add changelog fixtures",
+          "author": {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com"
+          },
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "heading": "Chores",
+      "types": [
+        "chore"
+      ],
+      "commits": [
+        {
+          "hash": "0592d7417e494071a12b88a1e5ed984ad521f3cb",
+          "short_hash": "0592d74",
+          "type": "chore",
+          "scope": "deps",
+          "breaking": false,
+          "breaking_note": null,
+          "description": "bump dev tooling.",
+          "subject": "chore(deps): bump dev tooling.",
+          "author": {
+            "name": "Kim Taeyun",
+            "email": "partrita@users.noreply.github.com"
+          },
+          "date": "2026-12-15"
+        }
+      ]
+    }
+  ],
+  "other": [
+    {
+      "hash": "e39f373913cb456acbfbe59d3de2b0e6f13638c5",
+      "short_hash": "e39f373",
+      "type": null,
+      "scope": null,
+      "breaking": false,
+      "breaking_note": null,
+      "description": "Badly formatted commit message",
+      "subject": "Badly formatted commit message",
+      "author": {
+        "name": "Ada Lovelace",
+        "email": "ada@example.com"
+      },
+      "date": "2026-12-22"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Kim Taeyun",
+      "email": "partrita@users.noreply.github.com",
+      "commits": 8
+    },
+    {
+      "name": "Ada Lovelace",
+      "email": "ada@example.com",
+      "commits": 4
+    }
+  ],
+  "links": {
+    "repository": null,
+    "compare": null
+  }
+}

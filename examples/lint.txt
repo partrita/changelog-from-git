@@ -1,0 +1,21 @@
+changelog-from-git lint — v1.1.0..HEAD (12 commits)
+
+678dac2  PASS  feat(cli)!: rename --out to --output
+a089dcf  PASS  feat(parser): support configurable commit types
+1c4049b  PASS  fix: prevent crash on shallow clones
+6bab219  PASS  perf(xml): speed up release note rendering
+26a8ec3  PASS  refactor(core): extract commit model
+3115838  PASS  docs(readme): document lint exit codes
+3f6f332  PASS  test: add changelog fixtures
+0592d74  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
+c4f3fc0  PASS  feat(config): load settings from TOML
+e39f373  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
+d8f8232  PASS  feat(api): add json output format
+32632ac  PASS  fix(cli): return exit code 2 on missing repo
+
+Summary
+  commits checked : 12
+  passed          : 10
+  failed          : 2
+  violations      : 2 (L001 1, L004 1)
+Result: FAIL — 2 commit(s) with 2 violation(s)
