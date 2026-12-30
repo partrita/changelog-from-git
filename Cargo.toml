@@ -1,0 +1,42 @@
+[package]
+name = "changelog-from-git"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Generate Keep a Changelog drafts and GitHub release notes from Conventional Commits, and lint commit messages — pure Rust single static binary."
+readme = "README.md"
+license = "MIT"
+authors = ["Taeyoon Kim <partrita@users.noreply.github.com>"]
+repository = "https://github.com/partrita/changelog-from-git"
+keywords = [
+    "changelog",
+    "conventional-commits",
+    "release-notes",
+    "git",
+    "semver",
+    "keep-a-changelog",
+    "lint",
+    "cli",
+    "zero-dependency",
+]
+categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "changelog_from_git"
+path = "src/lib.rs"
+
+[[bin]]
+name = "changelog-from-git"
+path = "src/main.rs"
+
+[dependencies]
+# Pure-Rust regex engine (no C compiler / proc-macro crates) so the binary builds
+# with no C toolchain and links statically with musl. Everything else is in-crate.
+regex = "=1.13.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

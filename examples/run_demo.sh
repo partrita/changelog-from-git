@@ -9,17 +9,16 @@ OUT_DIR="${CHANGELOG_DEMO_OUT:-$ROOT/examples}"
 
 if [ -n "${CHANGELOG_FROM_GIT_BIN:-}" ]; then
   BIN="$CHANGELOG_FROM_GIT_BIN"
-elif command -v changelog-from-git >/dev/null 2>&1; then
-  BIN="changelog-from-git"
+elif [ -x "$ROOT/target/x86_64-unknown-linux-musl/release/changelog-from-git" ]; then
+  BIN="$ROOT/target/x86_64-unknown-linux-musl/release/changelog-from-git"
+elif [ -x "$ROOT/target/release/changelog-from-git" ]; then
+  BIN="$ROOT/target/release/changelog-from-git"
 else
-  BIN="python3 -m changelog_from_git"
-  export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+  BIN="changelog-from-git"
 fi
 
 # Make a relative binary path absolute: the script later cds into the temporary demo repository.
-# (Compound commands like "python3 -m pkg" contain a space and are left untouched.)
 case "$BIN" in
-  *" "*) ;;
   */*) BIN="$(cd "$(dirname "$BIN")" && pwd)/$(basename "$BIN")" ;;
 esac
 

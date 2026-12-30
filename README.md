@@ -2,12 +2,19 @@
 
 [![CI](https://github.com/partrita/changelog-from-git/actions/workflows/ci.yml/badge.svg)](https://github.com/partrita/changelog-from-git/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/release/partrita/changelog-from-git?color=blue)](https://github.com/partrita/changelog-from-git/releases)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
-[![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](pyproject.toml)
+[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg?logo=rust&logoColor=white)](Cargo.toml)
+[![pure Rust](https://img.shields.io/badge/pure%20Rust-single%20binary-brightgreen.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **Turn Conventional Commits into a Keep a Changelog draft and GitHub release notes — and lint the commit
-messages that do not follow the spec — from one zero-dependency Python 3.10+ CLI.**
+messages that do not follow the spec — from one pure Rust static binary (zero runtime dependencies).**
+
+`changelog-from-git` **v0.2.0 — a pure Rust rewrite (single static binary)** produces the same documents,
+lint reports and exit codes as v0.1.0 with byte-identical output.
+
+<sub>v0.2.0 is a pure Rust rewrite of the v0.1.0 Python CLI (the zero-dependency Python 3.10+ baseline is
+preserved at git tag `v0.1.0`). The only crate dependency is `regex` — no Python runtime, no libc, no C
+compiler needed; the release asset is a statically linked x86_64 Linux musl binary.</sub>
 
 `changelog-from-git` reads a local git repository with the `git` CLI only (no Python packages, no network):
 
@@ -33,18 +40,25 @@ messages that do not follow the spec — from one zero-dependency Python 3.10+ C
 
 ## Install
 
-No install needed — run straight from git with [`uvx`](https://docs.astral.sh/uv/):
+**Prebuilt static binary (Linux x86_64, musl — no libc, no Python):** download the
+`changelog-from-git-x86_64-unknown-linux-musl` asset from the
+[v0.2.0 release](https://github.com/partrita/changelog-from-git/releases/tag/v0.2.0), `chmod +x` it and run it:
 
 ```bash
-uvx --from git+https://github.com/partrita/changelog-from-git \
-  changelog-from-git generate --from v1.1.0
+curl -LO https://github.com/partrita/changelog-from-git/releases/download/v0.2.0/changelog-from-git-x86_64-unknown-linux-musl
+chmod +x changelog-from-git-x86_64-unknown-linux-musl
+mv changelog-from-git-x86_64-unknown-linux-musl ~/.local/bin/changelog-from-git
+changelog-from-git version
 ```
 
-Or install it:
+**From source** (Rust 1.80+):
 
 ```bash
-pip install git+https://github.com/partrita/changelog-from-git
-# PyPI release is planned — until then install from git (or clone + pip install -e .)
+git clone https://github.com/partrita/changelog-from-git && cd changelog-from-git
+cargo build --release            # target/release/changelog-from-git
+# or a static musl build:
+rustup target add x86_64-unknown-linux-musl
+cargo build --release --target x86_64-unknown-linux-musl
 ```
 
 `git` must be on `PATH`; `changelog-from-git` shells out to the local `git` only.
@@ -87,46 +101,46 @@ and runs every subcommand on the `v1.1.0..HEAD` range.
 
 ### ⚠ BREAKING CHANGES
 
-- **cli**: rename --out to --output (`fa70767`) — the --out flag was removed; use --output instead.
-- **config**: load settings from TOML (`681c5e5`) — config.yaml is no longer read; migrate settings to config.toml.
+- **cli**: rename --out to --output (`678dac2`) — the --out flag was removed; use --output instead.
+- **config**: load settings from TOML (`c4f3fc0`) — config.yaml is no longer read; migrate settings to config.toml.
 
 ### Added
 
-- **api**: add json output format (`7f540ec`)
-- **parser**: support configurable commit types (`9fa790c`)
+- **api**: add json output format (`d8f8232`)
+- **parser**: support configurable commit types (`a089dcf`)
 
 ### Changed
 
-- **core**: extract commit model (`25b0402`)
+- **core**: extract commit model (`26a8ec3`)
 
 ### Performance
 
-- **xml**: speed up release note rendering (`8f3e1d4`)
+- **xml**: speed up release note rendering (`6bab219`)
 
 ### Fixed
 
-- prevent crash on shallow clones (`21e4816`)
-- **cli**: return exit code 2 on missing repo (`cf7a30b`)
+- prevent crash on shallow clones (`1c4049b`)
+- **cli**: return exit code 2 on missing repo (`32632ac`)
 
 ### Documentation
 
-- **readme**: document lint exit codes (`2fd35ef`)
+- **readme**: document lint exit codes (`3115838`)
 
 ### Tests
 
-- add changelog fixtures (`075e904`)
+- add changelog fixtures (`3f6f332`)
 
 ### Chores
 
-- **deps**: bump dev tooling. (`52bb4ac`)
+- **deps**: bump dev tooling. (`0592d74`)
 
 ### Other Changes
 
-- Badly formatted commit message (`43f20ac`)
+- Badly formatted commit message (`e39f373`)
 
 ### Contributors
 
-- Taeyoon Kim
+- Kim Taeyun
 - Ada Lovelace
 
 **12 commits · 2 contributors · 2 breaking changes**
@@ -142,42 +156,42 @@ and runs every subcommand on the `v1.1.0..HEAD` range.
 
 ### ⚠️ Breaking Changes
 
-- **cli**: rename --out to --output (`fa70767`) — the --out flag was removed; use --output instead.
-- **config**: load settings from TOML (`681c5e5`) — config.yaml is no longer read; migrate settings to config.toml.
+- **cli**: rename --out to --output (`678dac2`) — the --out flag was removed; use --output instead.
+- **config**: load settings from TOML (`c4f3fc0`) — config.yaml is no longer read; migrate settings to config.toml.
 
 ### ✨ Added
 
-- **api**: add json output format (`7f540ec`)
-- **parser**: support configurable commit types (`9fa790c`)
+- **api**: add json output format (`d8f8232`)
+- **parser**: support configurable commit types (`a089dcf`)
 
 ### ♻️ Changed
 
-- **core**: extract commit model (`25b0402`)
+- **core**: extract commit model (`26a8ec3`)
 
 ### ⚡ Performance
 
-- **xml**: speed up release note rendering (`8f3e1d4`)
+- **xml**: speed up release note rendering (`6bab219`)
 
 ### 🐛 Fixed
 
-- prevent crash on shallow clones (`21e4816`)
-- **cli**: return exit code 2 on missing repo (`cf7a30b`)
+- prevent crash on shallow clones (`1c4049b`)
+- **cli**: return exit code 2 on missing repo (`32632ac`)
 
 ### 📝 Documentation
 
-- **readme**: document lint exit codes (`2fd35ef`)
+- **readme**: document lint exit codes (`3115838`)
 
 ### ✅ Tests
 
-- add changelog fixtures (`075e904`)
+- add changelog fixtures (`3f6f332`)
 
 ### 🧹 Chores
 
-- **deps**: bump dev tooling. (`52bb4ac`)
+- **deps**: bump dev tooling. (`0592d74`)
 
 ### 📦 Other Changes
 
-- Badly formatted commit message (`43f20ac`)
+- Badly formatted commit message (`e39f373`)
 
 **Range**: `v1.1.0`...`HEAD`
 ````
@@ -187,18 +201,18 @@ and runs every subcommand on the `v1.1.0..HEAD` range.
 ```text
 changelog-from-git lint — v1.1.0..HEAD (12 commits)
 
-fa70767  PASS  feat(cli)!: rename --out to --output
-9fa790c  PASS  feat(parser): support configurable commit types
-21e4816  PASS  fix: prevent crash on shallow clones
-8f3e1d4  PASS  perf(xml): speed up release note rendering
-25b0402  PASS  refactor(core): extract commit model
-2fd35ef  PASS  docs(readme): document lint exit codes
-075e904  PASS  test: add changelog fixtures
-52bb4ac  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
-681c5e5  PASS  feat(config): load settings from TOML
-43f20ac  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
-7f540ec  PASS  feat(api): add json output format
-cf7a30b  PASS  fix(cli): return exit code 2 on missing repo
+678dac2  PASS  feat(cli)!: rename --out to --output
+a089dcf  PASS  feat(parser): support configurable commit types
+1c4049b  PASS  fix: prevent crash on shallow clones
+6bab219  PASS  perf(xml): speed up release note rendering
+26a8ec3  PASS  refactor(core): extract commit model
+3115838  PASS  docs(readme): document lint exit codes
+3f6f332  PASS  test: add changelog fixtures
+0592d74  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
+c4f3fc0  PASS  feat(config): load settings from TOML
+e39f373  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
+d8f8232  PASS  feat(api): add json output format
+32632ac  PASS  fix(cli): return exit code 2 on missing repo
 
 Summary
   commits checked : 12
@@ -214,14 +228,14 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
 ```json
 {
   "tool": "changelog-from-git",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "document": "changelog",
   "repo": ".",
   "range": {
     "from": "v1.1.0",
     "from_sha": "78d3eec988d8b0ddb0e0fc51242a8c6e2c1a9423",
     "to": "HEAD",
-    "to_sha": "cf7a30b0d3d9e6235149f4deb0279d16dcdca00d"
+    "to_sha": "32632ac0d3d9e6235149f4deb0279d16dcdca00d"
   },
   "release": {
     "version": "1.2.0",
@@ -247,8 +261,8 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
   },
   "breaking": [
     {
-      "hash": "fa707675648a03ce709b34599e4e864ab89724f8",
-      "short_hash": "fa70767",
+      "hash": "678dac25648a03ce709b34599e4e864ab89724f8",
+      "short_hash": "678dac2",
       "type": "feat",
       "scope": "cli",
       "breaking": true,
@@ -256,7 +270,7 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
       "description": "rename --out to --output",
       "subject": "feat(cli)!: rename --out to --output",
       "author": {
-        "name": "Taeyoon Kim",
+        "name": "Kim Taeyun",
         "email": "partrita@users.noreply.github.com"
       },
       "date": "2026-11-24"
@@ -267,6 +281,33 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
 
 Every output above is regenerated byte-for-byte by [`examples/run_demo.sh`](examples/run_demo.sh); the
 outputs are deterministic because the demo sets fixed author/committer dates and identities.
+
+## Performance (real benchmarks)
+
+Python v0.1.0 baseline vs Rust v0.2.0 release binary (warm median of 3 runs, byte-identical output; version string normalised).
+Dataset: synthetic repository of 3,000 Conventional-commit-style commits built with `git fast-import`
+(tags `v1.0.0`@1000, `v2.0.0`@2000, `v3.0.0`@3000, GitHub `origin` remote, 3 authors, breaking footers).
+Reproduce with `bench_batch8_cfg.py` in the migration workspace.
+
+| Tool | Workload | Python v0.1.0 | Rust v0.2.0 | Speed-up |
+|---|---|---:|---:|---:|
+| changelog-from-git | `generate v2.0.0..v3.0.0 --format markdown` (1,000 commits) | 0.054 s | 0.019 s | **2.86×** |
+| changelog-from-git | `generate v1.0.0..v3.0.0 --format markdown` (2,000 commits, 299 KB out) | 0.066 s | 0.036 s | **1.86×** |
+| changelog-from-git | `generate v1.0.0..v3.0.0 --format json` (1.0 MB out) | 0.085 s | 0.039 s | **2.17×** |
+| changelog-from-git | `generate v1.0.0..v3.0.0 --format text` | 0.067 s | 0.034 s | **1.94×** |
+| changelog-from-git | `generate v1.0.0..v3.0.0 --group-by scope` | 0.070 s | 0.034 s | **2.07×** |
+| changelog-from-git | `generate v1.0.0..v3.0.0 --format json --output out.json` | 0.080 s | 0.037 s | **2.18×** |
+| changelog-from-git | `release-notes v1.0.0..v3.0.0 --format markdown` | 0.070 s | 0.034 s | **2.09×** |
+| changelog-from-git | `release-notes v1.0.0..v3.0.0 --format json` | 0.090 s | 0.038 s | **2.38×** |
+| changelog-from-git | `lint v1.0.0..v3.0.0 --format text` (2,000 commits, exit 1) | 0.064 s | 0.019 s | **3.39×** |
+| changelog-from-git | `lint v1.0.0..v3.0.0 --format json` | 0.071 s | 0.022 s | **3.27×** |
+| changelog-from-git | `lint v1.0.0..v3.0.0 --types feat,fix` | 0.069 s | 0.021 s | **3.31×** |
+| changelog-from-git | `generate` auto range `v2.0.0..HEAD` (1,000 commits) | 0.066 s | 0.026 s | **2.56×** |
+| changelog-from-git | `generate --to v3.0.0 --version 3.1.0` | 0.064 s | 0.026 s | **2.48×** |
+| changelog-from-git | `version` (process startup) | 0.0358 s | 0.0005 s | **71.7×** |
+
+Wall time is dominated by the `git log` subprocess (`git` is invoked once per run); the parsing,
+grouping and rendering work itself is 2–3.4× faster.
 
 ## Conventional Commits mapping
 
@@ -369,9 +410,11 @@ changelog-from-git --version
 
 ## CI
 
-A ready-to-use GitHub Actions workflow lives at [`ci/ci.yml`](ci/ci.yml) (Python 3.10–3.13, `ruff`, `pytest`,
-demo diff, build). GitHub Apps without `workflows` permission cannot push `.github/workflows/`, so copy it from
-the GitHub web UI (or a token with `workflow` scope):
+A ready-to-use GitHub Actions workflow lives at [`ci/ci.yml`](ci/ci.yml) (Rust: `cargo fmt --check`,
+`cargo clippy --all-targets -D warnings`, `cargo test --locked`, release build, demo diff, scratch-repo
+CLI exit-code smoke test, static `x86_64-unknown-linux-musl` build + artifact). GitHub Apps without
+`workflows` permission cannot push `.github/workflows/`, so copy it from the GitHub web UI (or a token with
+`workflow` scope):
 
 ```bash
 mkdir -p .github/workflows && cp ci/ci.yml .github/workflows/ci.yml
@@ -380,11 +423,30 @@ mkdir -p .github/workflows && cp ci/ci.yml .github/workflows/ci.yml
 ## Development
 
 ```bash
-uv venv && uv pip install -e ".[dev]"
-pytest                      # test suite
-ruff check .                # lint
-bash examples/run_demo.sh   # regenerate the committed example outputs
-uv build                    # wheel + sdist
+cargo fmt --check
+cargo clippy --target x86_64-unknown-linux-musl --all-targets -- -D warnings
+cargo test --locked --target x86_64-unknown-linux-musl     # 97 tests
+cargo build --release --target x86_64-unknown-linux-musl
+bash examples/run_demo.sh                                  # regenerate the committed example outputs
+```
+
+Layout:
+
+```text
+src/
+  main.rs      binary entry point
+  lib.rs       library surface
+  cli.rs       argparse-compatible CLI (generate, release-notes, lint, version), exit codes
+  helptext.rs  verbatim argparse help / usage texts
+  commits.rs   Conventional Commit parsing + changelog model (sections, breaking, contributors)
+  gitio.rs     git subprocess wrapper: refs, tags, log parsing, GitHub remote links
+  lint.rs      lint rules L001–L005 and text/JSON lint reports
+  render.rs    CHANGELOG / release-notes / text / JSON renderers
+  json.rs      Python-compatible JSON serializer (ensure_ascii=False, indent=2)
+  pytext.rs    Python-compatible splitlines/strip/clip/repr and URL quote helpers
+  errors.rs    ChangelogError
+examples/      run_demo.sh + committed CHANGELOG.sample.md, release_notes.md, report.json, lint.txt
+tests/         cli.rs (38 end-to-end CLI tests), examples.rs (demo regeneration)
 ```
 
 ## Limitations
