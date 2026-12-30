@@ -31,7 +31,7 @@ git -C "$DEMO" init -q -b main
 git -C "$DEMO" config commit.gpgsign false
 git -C "$DEMO" config tag.gpgsign false
 
-KIM="Kim Taeyun"
+KIM="Taeyoon Kim"
 KIM_EMAIL="partrita@users.noreply.github.com"
 ADA="Ada Lovelace"
 ADA_EMAIL="ada@example.com"

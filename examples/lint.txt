@@ -1,17 +1,17 @@
 changelog-from-git lint — v1.1.0..HEAD (12 commits)
 
-678dac2  PASS  feat(cli)!: rename --out to --output
-a089dcf  PASS  feat(parser): support configurable commit types
-1c4049b  PASS  fix: prevent crash on shallow clones
-6bab219  PASS  perf(xml): speed up release note rendering
-26a8ec3  PASS  refactor(core): extract commit model
-3115838  PASS  docs(readme): document lint exit codes
-3f6f332  PASS  test: add changelog fixtures
-0592d74  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
-c4f3fc0  PASS  feat(config): load settings from TOML
-e39f373  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
-d8f8232  PASS  feat(api): add json output format
-32632ac  PASS  fix(cli): return exit code 2 on missing repo
+fa70767  PASS  feat(cli)!: rename --out to --output
+9fa790c  PASS  feat(parser): support configurable commit types
+21e4816  PASS  fix: prevent crash on shallow clones
+8f3e1d4  PASS  perf(xml): speed up release note rendering
+25b0402  PASS  refactor(core): extract commit model
+2fd35ef  PASS  docs(readme): document lint exit codes
+075e904  PASS  test: add changelog fixtures
+52bb4ac  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
+681c5e5  PASS  feat(config): load settings from TOML
+43f20ac  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
+7f540ec  PASS  feat(api): add json output format
+cf7a30b  PASS  fix(cli): return exit code 2 on missing repo
 
 Summary
   commits checked : 12

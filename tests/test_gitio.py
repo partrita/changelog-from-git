@@ -107,9 +107,9 @@ def test_list_commits_excludes_merges(tmp_path):
         env={
             "GIT_AUTHOR_DATE": "2026-01-04T09:00:00+09:00",
             "GIT_COMMITTER_DATE": "2026-01-04T09:00:00+09:00",
-            "GIT_AUTHOR_NAME": "Kim Taeyun",
+            "GIT_AUTHOR_NAME": "Taeyoon Kim",
             "GIT_AUTHOR_EMAIL": "kim@example.com",
-            "GIT_COMMITTER_NAME": "Kim Taeyun",
+            "GIT_COMMITTER_NAME": "Taeyoon Kim",
             "GIT_COMMITTER_EMAIL": "kim@example.com",
         },
     )

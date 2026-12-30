@@ -55,7 +55,7 @@ def test_committed_report_json_summary():
         "Chores",
     ]
     assert [c["subject"] for c in data["other"]] == ["Badly formatted commit message"]
-    assert [c["name"] for c in data["contributors"]] == ["Kim Taeyun", "Ada Lovelace"]
+    assert [c["name"] for c in data["contributors"]] == ["Taeyoon Kim", "Ada Lovelace"]
 
 
 def test_committed_changelog_sample_contents():

@@ -34,7 +34,7 @@ def init_repo(path: Path) -> Path:
     )
     git(path, "config", "commit.gpgsign", "false")
     git(path, "config", "tag.gpgsign", "false")
-    git(path, "config", "user.name", "Kim Taeyun")
+    git(path, "config", "user.name", "Taeyoon Kim")
     git(path, "config", "user.email", "kim@example.com")
     return path
 
@@ -43,7 +43,7 @@ def add_commit(
     repo: Path,
     message: str,
     *,
-    author: str = "Kim Taeyun",
+    author: str = "Taeyoon Kim",
     email: str = "kim@example.com",
     date: str = DEFAULT_DATE,
 ) -> str:
@@ -73,7 +73,7 @@ def add_empty_commit(
     repo: Path,
     message: str,
     *,
-    author: str = "Kim Taeyun",
+    author: str = "Taeyoon Kim",
     email: str = "kim@example.com",
     date: str = DEFAULT_DATE,
 ) -> str:
@@ -99,7 +99,7 @@ def add_empty_commit(
 def add_tag(repo: Path, name: str, *, annotated: bool = True, date: str = DEFAULT_DATE) -> None:
     env = {
         "GIT_COMMITTER_DATE": date,
-        "GIT_COMMITTER_NAME": "Kim Taeyun",
+        "GIT_COMMITTER_NAME": "Taeyoon Kim",
         "GIT_COMMITTER_EMAIL": "kim@example.com",
     }
     if annotated:

@@ -5,9 +5,9 @@
   "repo": ".",
   "range": {
     "from": "v1.1.0",
-    "from_sha": "78d3eec988d8b0ddb0e0fc51242a8c6e2c1a9423",
+    "from_sha": "4e41d18d174fc46448e4492019bb5c256e0b3cda",
     "to": "HEAD",
-    "to_sha": "32632ac0d3d9e6235149f4deb0279d16dcdca00d"
+    "to_sha": "cf7a30bab73a27fb42ddae069e33c911573c4b5b"
   },
   "release": {
     "version": "1.2.0",
@@ -33,8 +33,8 @@
   },
   "breaking": [
     {
-      "hash": "678dac25648a03ce709b34599e4e864ab89724f8",
-      "short_hash": "678dac2",
+      "hash": "fa707671716a1229fd0620b961128d1900fd514c",
+      "short_hash": "fa70767",
       "type": "feat",
       "scope": "cli",
       "breaking": true,
@@ -42,14 +42,14 @@
       "description": "rename --out to --output",
       "subject": "feat(cli)!: rename --out to --output",
       "author": {
-        "name": "Kim Taeyun",
+        "name": "Taeyoon Kim",
         "email": "partrita@users.noreply.github.com"
       },
       "date": "2026-11-24"
     },
     {
-      "hash": "c4f3fc0f47352824367eab5de571a16d05d73ee7",
-      "short_hash": "c4f3fc0",
+      "hash": "681c5e512bd7d8d1bcc138783feaa482cfaba33a",
+      "short_hash": "681c5e5",
       "type": "feat",
       "scope": "config",
       "breaking": true,
@@ -57,7 +57,7 @@
       "description": "load settings from TOML",
       "subject": "feat(config): load settings from TOML",
       "author": {
-        "name": "Kim Taeyun",
+        "name": "Taeyoon Kim",
         "email": "partrita@users.noreply.github.com"
       },
       "date": "2026-12-18"
@@ -71,8 +71,8 @@
       ],
       "commits": [
         {
-          "hash": "d8f82320f62db7077235a0be99fc0c718d057f1e",
-          "short_hash": "d8f8232",
+          "hash": "7f540ecb268ea9ba084da6163f595d7b390c034b",
+          "short_hash": "7f540ec",
           "type": "feat",
           "scope": "api",
           "breaking": false,
@@ -80,14 +80,14 @@
           "description": "add json output format",
           "subject": "feat(api): add json output format",
           "author": {
-            "name": "Kim Taeyun",
+            "name": "Taeyoon Kim",
             "email": "partrita@users.noreply.github.com"
           },
           "date": "2026-12-26"
         },
         {
-          "hash": "a089dcfc293070cc99d53b326fb3e95b3a011dca",
-          "short_hash": "a089dcf",
+          "hash": "9fa790c2f023a02bb1c6fb0e358a62823583b452",
+          "short_hash": "9fa790c",
           "type": "feat",
           "scope": "parser",
           "breaking": false,
@@ -95,7 +95,7 @@
           "description": "support configurable commit types",
           "subject": "feat(parser): support configurable commit types",
           "author": {
-            "name": "Kim Taeyun",
+            "name": "Taeyoon Kim",
             "email": "partrita@users.noreply.github.com"
           },
           "date": "2026-11-27"
@@ -110,8 +110,8 @@
       ],
       "commits": [
         {
-          "hash": "26a8ec3345b0ddbae63aaaaffbf0c49609084377",
-          "short_hash": "26a8ec3",
+          "hash": "25b04022b59f7951bae96da946e53cbfd541a445",
+          "short_hash": "25b0402",
           "type": "refactor",
           "scope": "core",
           "breaking": false,
@@ -133,8 +133,8 @@
       ],
       "commits": [
         {
-          "hash": "6bab219193c6263cb43777f473104d3282007f5e",
-          "short_hash": "6bab219",
+          "hash": "8f3e1d4d3b80d5d089ce11d9bb84fc140e5b6091",
+          "short_hash": "8f3e1d4",
           "type": "perf",
           "scope": "xml",
           "breaking": false,
@@ -142,7 +142,7 @@
           "description": "speed up release note rendering",
           "subject": "perf(xml): speed up release note rendering",
           "author": {
-            "name": "Kim Taeyun",
+            "name": "Taeyoon Kim",
             "email": "partrita@users.noreply.github.com"
           },
           "date": "2026-12-03"
@@ -156,8 +156,8 @@
       ],
       "commits": [
         {
-          "hash": "1c4049b324c25e7cfef98bf52957b906ffd46706",
-          "short_hash": "1c4049b",
+          "hash": "21e481603488d098530921d8f1ff6cc718b1b9c8",
+          "short_hash": "21e4816",
           "type": "fix",
           "scope": null,
           "breaking": false,
@@ -171,8 +171,8 @@
           "date": "2026-11-30"
         },
         {
-          "hash": "32632ac0d3d9e6235149f4deb0279d16dcdca00d",
-          "short_hash": "32632ac",
+          "hash": "cf7a30bab73a27fb42ddae069e33c911573c4b5b",
+          "short_hash": "cf7a30b",
           "type": "fix",
           "scope": "cli",
           "breaking": false,
@@ -180,7 +180,7 @@
           "description": "return exit code 2 on missing repo",
           "subject": "fix(cli): return exit code 2 on missing repo",
           "author": {
-            "name": "Kim Taeyun",
+            "name": "Taeyoon Kim",
             "email": "partrita@users.noreply.github.com"
           },
           "date": "2026-12-29"
@@ -194,8 +194,8 @@
       ],
       "commits": [
         {
-          "hash": "31158387b8b006e9633b2c95eb9027af9626304d",
-          "short_hash": "3115838",
+          "hash": "2fd35ef4cbfefaccdb9382a1713163bddaa1cbda",
+          "short_hash": "2fd35ef",
           "type": "docs",
           "scope": "readme",
           "breaking": false,
@@ -203,7 +203,7 @@
           "description": "document lint exit codes",
           "subject": "docs(readme): document lint exit codes",
           "author": {
-            "name": "Kim Taeyun",
+            "name": "Taeyoon Kim",
             "email": "partrita@users.noreply.github.com"
           },
           "date": "2026-12-10"
@@ -217,8 +217,8 @@
       ],
       "commits": [
         {
-          "hash": "3f6f3329f9dd0fbaaeb544febb22939f0dad3e76",
-          "short_hash": "3f6f332",
+          "hash": "075e904c2f685f994f6165df06dd0d4c70933fe4",
+          "short_hash": "075e904",
           "type": "test",
           "scope": null,
           "breaking": false,
@@ -240,8 +240,8 @@
       ],
       "commits": [
         {
-          "hash": "0592d7417e494071a12b88a1e5ed984ad521f3cb",
-          "short_hash": "0592d74",
+          "hash": "52bb4ac632cbfaec264d98670d7323aab209512f",
+          "short_hash": "52bb4ac",
           "type": "chore",
           "scope": "deps",
           "breaking": false,
@@ -249,7 +249,7 @@
           "description": "bump dev tooling.",
           "subject": "chore(deps): bump dev tooling.",
           "author": {
-            "name": "Kim Taeyun",
+            "name": "Taeyoon Kim",
             "email": "partrita@users.noreply.github.com"
           },
           "date": "2026-12-15"
@@ -259,8 +259,8 @@
   ],
   "other": [
     {
-      "hash": "e39f373913cb456acbfbe59d3de2b0e6f13638c5",
-      "short_hash": "e39f373",
+      "hash": "43f20acfad0bdfe55ded70f4d0b2f02578845d1e",
+      "short_hash": "43f20ac",
       "type": null,
       "scope": null,
       "breaking": false,
@@ -276,7 +276,7 @@
   ],
   "contributors": [
     {
-      "name": "Kim Taeyun",
+      "name": "Taeyoon Kim",
       "email": "partrita@users.noreply.github.com",
       "commits": 8
     },

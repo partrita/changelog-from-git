@@ -21,7 +21,7 @@ def make(subject: str, body: str = "", short: str = "abc1234"):
         RawCommit(
             hash=short + "0" * 33,
             short_hash=short,
-            author_name="Kim Taeyun",
+            author_name="Taeyoon Kim",
             author_email="kim@example.com",
             date="2026-01-01",
             subject=subject,

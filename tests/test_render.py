@@ -13,7 +13,7 @@ from changelog_from_git.render import (
 )
 
 
-def make(subject: str, short: str, *, name: str = "Kim Taeyun", email: str = "kim@example.com", body: str = ""):
+def make(subject: str, short: str, *, name: str = "Taeyoon Kim", email: str = "kim@example.com", body: str = ""):
     return parse_commit(
         RawCommit(
             hash=short + "0" * 33,
@@ -71,7 +71,7 @@ def test_changelog_markdown_structure():
     assert "### Fixed\n\n- null check (`3333333`)" in text
     assert "### Documentation\n\n- **readme**: document exit codes (`4444444`)" in text
     assert "### Other Changes\n\n- stray message (`5555555`)" in text
-    assert "### Contributors\n\n- Kim Taeyun\n" in text
+    assert "### Contributors\n\n- Taeyoon Kim\n" in text
     assert text.rstrip().endswith("**5 commits · 1 contributor · 1 breaking change**")
     # breaking commit is not repeated in the Added section
     added_block = text.split("### Added")[1].split("###")[0]
@@ -162,7 +162,7 @@ def test_text_render():
     assert "BREAKING CHANGES\n  - cli: rename --out to --output (2222222) — use --output instead." in text
     assert "ADDED\n  - api: add endpoint (1111111)" in text
     assert "OTHER CHANGES\n  - stray message (5555555)" in text
-    assert "CONTRIBUTORS\n  - Kim Taeyun (5 commits)" in text
+    assert "CONTRIBUTORS\n  - Taeyoon Kim (5 commits)" in text
 
 
 def test_text_render_unreleased_and_empty():
@@ -209,7 +209,7 @@ def test_json_render_structure():
     assert headings == ["Added", "Fixed", "Documentation"]
     assert data["sections"][0]["types"] == ["feat"]
     assert [c["subject"] for c in data["other"]] == ["stray message"]
-    assert data["contributors"] == [{"name": "Kim Taeyun", "email": "kim@example.com", "commits": 5}]
+    assert data["contributors"] == [{"name": "Taeyoon Kim", "email": "kim@example.com", "commits": 5}]
     assert data["links"] == {
         "repository": "https://github.com/o/r",
         "compare": "https://github.com/o/r/compare/v0.9.0...HEAD",

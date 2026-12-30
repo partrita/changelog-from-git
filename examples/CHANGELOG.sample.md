@@ -4,46 +4,46 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **cli**: rename --out to --output (`678dac2`) — the --out flag was removed; use --output instead.
-- **config**: load settings from TOML (`c4f3fc0`) — config.yaml is no longer read; migrate settings to config.toml.
+- **cli**: rename --out to --output (`fa70767`) — the --out flag was removed; use --output instead.
+- **config**: load settings from TOML (`681c5e5`) — config.yaml is no longer read; migrate settings to config.toml.
 
 ### Added
 
-- **api**: add json output format (`d8f8232`)
-- **parser**: support configurable commit types (`a089dcf`)
+- **api**: add json output format (`7f540ec`)
+- **parser**: support configurable commit types (`9fa790c`)
 
 ### Changed
 
-- **core**: extract commit model (`26a8ec3`)
+- **core**: extract commit model (`25b0402`)
 
 ### Performance
 
-- **xml**: speed up release note rendering (`6bab219`)
+- **xml**: speed up release note rendering (`8f3e1d4`)
 
 ### Fixed
 
-- prevent crash on shallow clones (`1c4049b`)
-- **cli**: return exit code 2 on missing repo (`32632ac`)
+- prevent crash on shallow clones (`21e4816`)
+- **cli**: return exit code 2 on missing repo (`cf7a30b`)
 
 ### Documentation
 
-- **readme**: document lint exit codes (`3115838`)
+- **readme**: document lint exit codes (`2fd35ef`)
 
 ### Tests
 
-- add changelog fixtures (`3f6f332`)
+- add changelog fixtures (`075e904`)
 
 ### Chores
 
-- **deps**: bump dev tooling. (`0592d74`)
+- **deps**: bump dev tooling. (`52bb4ac`)
 
 ### Other Changes
 
-- Badly formatted commit message (`e39f373`)
+- Badly formatted commit message (`43f20ac`)
 
 ### Contributors
 
-- Kim Taeyun
+- Taeyoon Kim
 - Ada Lovelace
 
 **12 commits · 2 contributors · 2 breaking changes**

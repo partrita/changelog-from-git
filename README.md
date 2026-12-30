@@ -87,46 +87,46 @@ and runs every subcommand on the `v1.1.0..HEAD` range.
 
 ### ⚠ BREAKING CHANGES
 
-- **cli**: rename --out to --output (`678dac2`) — the --out flag was removed; use --output instead.
-- **config**: load settings from TOML (`c4f3fc0`) — config.yaml is no longer read; migrate settings to config.toml.
+- **cli**: rename --out to --output (`fa70767`) — the --out flag was removed; use --output instead.
+- **config**: load settings from TOML (`681c5e5`) — config.yaml is no longer read; migrate settings to config.toml.
 
 ### Added
 
-- **api**: add json output format (`d8f8232`)
-- **parser**: support configurable commit types (`a089dcf`)
+- **api**: add json output format (`7f540ec`)
+- **parser**: support configurable commit types (`9fa790c`)
 
 ### Changed
 
-- **core**: extract commit model (`26a8ec3`)
+- **core**: extract commit model (`25b0402`)
 
 ### Performance
 
-- **xml**: speed up release note rendering (`6bab219`)
+- **xml**: speed up release note rendering (`8f3e1d4`)
 
 ### Fixed
 
-- prevent crash on shallow clones (`1c4049b`)
-- **cli**: return exit code 2 on missing repo (`32632ac`)
+- prevent crash on shallow clones (`21e4816`)
+- **cli**: return exit code 2 on missing repo (`cf7a30b`)
 
 ### Documentation
 
-- **readme**: document lint exit codes (`3115838`)
+- **readme**: document lint exit codes (`2fd35ef`)
 
 ### Tests
 
-- add changelog fixtures (`3f6f332`)
+- add changelog fixtures (`075e904`)
 
 ### Chores
 
-- **deps**: bump dev tooling. (`0592d74`)
+- **deps**: bump dev tooling. (`52bb4ac`)
 
 ### Other Changes
 
-- Badly formatted commit message (`e39f373`)
+- Badly formatted commit message (`43f20ac`)
 
 ### Contributors
 
-- Kim Taeyun
+- Taeyoon Kim
 - Ada Lovelace
 
 **12 commits · 2 contributors · 2 breaking changes**
@@ -142,42 +142,42 @@ and runs every subcommand on the `v1.1.0..HEAD` range.
 
 ### ⚠️ Breaking Changes
 
-- **cli**: rename --out to --output (`678dac2`) — the --out flag was removed; use --output instead.
-- **config**: load settings from TOML (`c4f3fc0`) — config.yaml is no longer read; migrate settings to config.toml.
+- **cli**: rename --out to --output (`fa70767`) — the --out flag was removed; use --output instead.
+- **config**: load settings from TOML (`681c5e5`) — config.yaml is no longer read; migrate settings to config.toml.
 
 ### ✨ Added
 
-- **api**: add json output format (`d8f8232`)
-- **parser**: support configurable commit types (`a089dcf`)
+- **api**: add json output format (`7f540ec`)
+- **parser**: support configurable commit types (`9fa790c`)
 
 ### ♻️ Changed
 
-- **core**: extract commit model (`26a8ec3`)
+- **core**: extract commit model (`25b0402`)
 
 ### ⚡ Performance
 
-- **xml**: speed up release note rendering (`6bab219`)
+- **xml**: speed up release note rendering (`8f3e1d4`)
 
 ### 🐛 Fixed
 
-- prevent crash on shallow clones (`1c4049b`)
-- **cli**: return exit code 2 on missing repo (`32632ac`)
+- prevent crash on shallow clones (`21e4816`)
+- **cli**: return exit code 2 on missing repo (`cf7a30b`)
 
 ### 📝 Documentation
 
-- **readme**: document lint exit codes (`3115838`)
+- **readme**: document lint exit codes (`2fd35ef`)
 
 ### ✅ Tests
 
-- add changelog fixtures (`3f6f332`)
+- add changelog fixtures (`075e904`)
 
 ### 🧹 Chores
 
-- **deps**: bump dev tooling. (`0592d74`)
+- **deps**: bump dev tooling. (`52bb4ac`)
 
 ### 📦 Other Changes
 
-- Badly formatted commit message (`e39f373`)
+- Badly formatted commit message (`43f20ac`)
 
 **Range**: `v1.1.0`...`HEAD`
 ````
@@ -187,18 +187,18 @@ and runs every subcommand on the `v1.1.0..HEAD` range.
 ```text
 changelog-from-git lint — v1.1.0..HEAD (12 commits)
 
-678dac2  PASS  feat(cli)!: rename --out to --output
-a089dcf  PASS  feat(parser): support configurable commit types
-1c4049b  PASS  fix: prevent crash on shallow clones
-6bab219  PASS  perf(xml): speed up release note rendering
-26a8ec3  PASS  refactor(core): extract commit model
-3115838  PASS  docs(readme): document lint exit codes
-3f6f332  PASS  test: add changelog fixtures
-0592d74  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
-c4f3fc0  PASS  feat(config): load settings from TOML
-e39f373  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
-d8f8232  PASS  feat(api): add json output format
-32632ac  PASS  fix(cli): return exit code 2 on missing repo
+fa70767  PASS  feat(cli)!: rename --out to --output
+9fa790c  PASS  feat(parser): support configurable commit types
+21e4816  PASS  fix: prevent crash on shallow clones
+8f3e1d4  PASS  perf(xml): speed up release note rendering
+25b0402  PASS  refactor(core): extract commit model
+2fd35ef  PASS  docs(readme): document lint exit codes
+075e904  PASS  test: add changelog fixtures
+52bb4ac  FAIL  L004  description ends with a period — chore(deps): bump dev tooling.
+681c5e5  PASS  feat(config): load settings from TOML
+43f20ac  FAIL  L001  header does not match `type(scope)!: description` — Badly formatted commit message
+7f540ec  PASS  feat(api): add json output format
+cf7a30b  PASS  fix(cli): return exit code 2 on missing repo
 
 Summary
   commits checked : 12
@@ -221,7 +221,7 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
     "from": "v1.1.0",
     "from_sha": "78d3eec988d8b0ddb0e0fc51242a8c6e2c1a9423",
     "to": "HEAD",
-    "to_sha": "32632ac0d3d9e6235149f4deb0279d16dcdca00d"
+    "to_sha": "cf7a30b0d3d9e6235149f4deb0279d16dcdca00d"
   },
   "release": {
     "version": "1.2.0",
@@ -247,8 +247,8 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
   },
   "breaking": [
     {
-      "hash": "678dac25648a03ce709b34599e4e864ab89724f8",
-      "short_hash": "678dac2",
+      "hash": "fa707675648a03ce709b34599e4e864ab89724f8",
+      "short_hash": "fa70767",
       "type": "feat",
       "scope": "cli",
       "breaking": true,
@@ -256,7 +256,7 @@ Result: FAIL — 2 commit(s) with 2 violation(s)
       "description": "rename --out to --output",
       "subject": "feat(cli)!: rename --out to --output",
       "author": {
-        "name": "Kim Taeyun",
+        "name": "Taeyoon Kim",
         "email": "partrita@users.noreply.github.com"
       },
       "date": "2026-11-24"

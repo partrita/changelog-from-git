@@ -13,7 +13,7 @@ from changelog_from_git.commits import (
 from changelog_from_git.gitio import RawCommit
 
 
-def raw(subject: str, body: str = "", short: str = "abc1234", name: str = "Kim Taeyun", email: str = "kim@example.com"):
+def raw(subject: str, body: str = "", short: str = "abc1234", name: str = "Taeyoon Kim", email: str = "kim@example.com"):
     return RawCommit(
         hash=short + "0" * 33,
         short_hash=short,
@@ -119,7 +119,7 @@ def test_non_conventional_with_breaking_footer_is_breaking():
     assert commit.breaking_note == "everything moved."
 
 
-def _commit(subject: str, short: str, *, name: str = "Kim Taeyun", email: str = "kim@example.com", body: str = ""):
+def _commit(subject: str, short: str, *, name: str = "Taeyoon Kim", email: str = "kim@example.com", body: str = ""):
     return parse_commit(raw(subject, body=body, short=short, name=name, email=email))
 
 
@@ -192,19 +192,19 @@ def test_build_changelog_breaking_is_separated_from_sections():
 
 def test_build_changelog_contributors_dedupe_and_sort():
     commits = [
-        _commit("feat: a", "0000001", name="Kim Taeyun", email="kim@example.com"),
+        _commit("feat: a", "0000001", name="Taeyoon Kim", email="kim@example.com"),
         _commit("feat: b", "0000002", name="Ada Lovelace", email="ada@example.com"),
-        _commit("feat: c", "0000003", name="Kim Taeyun", email="KIM@example.com"),
+        _commit("feat: c", "0000003", name="Taeyoon Kim", email="KIM@example.com"),
         _commit("feat: d", "0000004", name="Ada Lovelace", email="ada@example.com"),
         _commit("feat: e", "0000005", name="Grace Hopper", email="grace@example.com"),
     ]
     changelog = build(commits)
     assert [(c.name, c.commits) for c in changelog.contributors] == [
         ("Ada Lovelace", 2),
-        ("Kim Taeyun", 2),
+        ("Taeyoon Kim", 2),
         ("Grace Hopper", 1),
     ]
-    kim = next(c for c in changelog.contributors if c.name == "Kim Taeyun")
+    kim = next(c for c in changelog.contributors if c.name == "Taeyoon Kim")
     assert kim.email == "kim@example.com"
 
 
@@ -263,7 +263,7 @@ def test_commit_to_dict_shape():
     assert data["breaking_note"] == "note"
     assert data["description"] == "add thing"
     assert data["subject"] == "feat(api)!: add thing"
-    assert data["author"] == {"name": "Kim Taeyun", "email": "kim@example.com"}
+    assert data["author"] == {"name": "Taeyoon Kim", "email": "kim@example.com"}
     assert data["date"] == "2026-01-01"
 
 
